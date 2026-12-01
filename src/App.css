@@ -4361,3 +4361,420 @@
     transition: none !important;
   }
 }
+
+/* ============================================================
+   UI POLISH — SimuSist
+   Additive visual refinements; existing experiment layouts and
+   simulation behaviour are intentionally preserved.
+   ============================================================ */
+
+:root {
+  --simu-radius-sm: 8px;
+  --simu-radius-md: 12px;
+  --simu-radius-lg: 16px;
+  --simu-shadow-soft: 0 4px 18px rgba(15, 23, 42, 0.06);
+  --simu-shadow-card: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --simu-focus-ring: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: var(--simu-focus-ring);
+}
+
+.app-main {
+  padding-top: clamp(24px, 4vw, 40px);
+  padding-bottom: clamp(32px, 5vw, 56px);
+}
+
+.app-header {
+  min-height: 60px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+.brand-link {
+  min-height: 40px;
+}
+
+.nav-link {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-title,
+.experiment-title {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.page-subtitle,
+.experiment-tagline {
+  max-width: 72ch;
+  line-height: 1.65;
+}
+
+.experiment-grid {
+  gap: 20px;
+}
+
+.experiment-card {
+  border-radius: var(--simu-radius-md);
+  background: var(--bg);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.experiment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--simu-shadow-card);
+}
+
+.card-link {
+  padding: 22px;
+}
+
+.card-title {
+  line-height: 1.35;
+}
+
+.card-tagline {
+  line-height: 1.65;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  line-height: 1;
+}
+
+.concept-tag {
+  border-radius: 999px;
+  padding: 4px 9px;
+}
+
+.experiment-layout,
+.youngs-modulus-grid,
+.torsional-pendulum-grid,
+.diode-experiment-layout {
+  gap: 20px;
+}
+
+.experiment-canvas-area,
+.experiment-canvas,
+.controls-panel,
+.measurements-panel,
+.results-panel,
+.microscope-panel,
+.graph-section,
+.manual-entry-panel,
+.torsional-timing-panel,
+.torsional-readout,
+.torsional-observations,
+.torsional-graph,
+.diode-card,
+.diode-control-card {
+  border-radius: var(--simu-radius-md);
+}
+
+.experiment-canvas-area,
+.controls-panel,
+.measurements-panel,
+.results-panel,
+.microscope-panel,
+.graph-section,
+.manual-entry-panel,
+.torsional-timing-panel,
+.torsional-readout,
+.torsional-observations,
+.torsional-graph,
+.diode-card,
+.diode-control-card {
+  box-shadow: var(--simu-shadow-soft);
+}
+
+.btn {
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.controls-panel,
+.measurements-panel,
+.results-panel,
+.microscope-panel,
+.manual-entry-panel {
+  padding: clamp(14px, 2vw, 20px);
+}
+
+.section-label {
+  letter-spacing: 0.045em;
+  line-height: 1.35;
+}
+
+.slider-input {
+  margin-block: 12px;
+}
+
+.slider-header {
+  align-items: baseline;
+  gap: 12px;
+}
+
+.slider-value,
+.slider-numeric-value,
+.result-value,
+.micro-value {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="range"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+input[type="number"],
+input[type="text"],
+input[type="email"],
+select,
+textarea,
+.slider-numeric-input,
+.torsional-wire-diameter-entry input,
+.torsional-manual-time-input input {
+  min-height: 40px;
+  border-radius: 8px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+:where(input, select, textarea):focus {
+  border-color: var(--accent);
+  box-shadow: var(--simu-focus-ring);
+}
+
+:where(input, select, textarea):disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.obs-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.obs-table th {
+  font-weight: 650;
+  letter-spacing: 0.015em;
+}
+
+.obs-table tbody tr {
+  transition: background-color 120ms ease;
+}
+
+.obs-table tbody tr:hover {
+  background: color-mix(in srgb, var(--accent-bg) 55%, transparent);
+}
+
+.result-row {
+  padding-block: 10px;
+}
+
+.result-value,
+.result-ref {
+  font-variant-numeric: tabular-nums;
+}
+
+.experiment-tabs {
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+
+.experiment-tab {
+  min-height: 38px;
+  border-radius: 7px;
+  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.experiment-tab[aria-selected="true"] {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.10);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  border-radius: 7px;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.empty-state {
+  min-height: 280px;
+  border: 1px dashed var(--border);
+  border-radius: var(--simu-radius-lg);
+  background: color-mix(in srgb, var(--code-bg) 45%, transparent);
+}
+
+.loading-experiment {
+  min-height: 220px;
+}
+
+/* More comfortable touch targets and stacked layouts on smaller screens. */
+@media (max-width: 768px) {
+  .app-header {
+    gap: 12px;
+    min-height: 56px;
+  }
+
+  .header-nav {
+    gap: 2px;
+  }
+
+  .nav-link {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+
+  .experiment-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 14px;
+  }
+
+  .card-link {
+    padding: 18px;
+  }
+
+  .experiment-layout,
+  .youngs-modulus-grid,
+  .torsional-pendulum-grid {
+    gap: 14px;
+  }
+
+  .btn {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-main {
+    padding-inline: 14px;
+  }
+
+  .page-title {
+    font-size: 21px;
+  }
+
+  .page-subtitle {
+    font-size: 14px;
+    margin-bottom: 22px;
+  }
+
+  .experiment-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-link {
+    padding: 16px;
+  }
+
+  .sim-controls {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sim-controls .btn {
+    flex: 1 1 auto;
+  }
+
+  .experiment-tabs {
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .experiment-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
